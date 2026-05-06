@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexCalc — Premium Multi-Tool Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <!-- Inline SVG favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0a12'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='20'>⚡</text></svg>" />
+</head>
+<body>
+
+  <!-- ── LOADING SCREEN ── -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">N<span>C</span></div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <p class="loader-text">Initialising NexCalc…</p>
+    </div>
+  </div>
+
+  <!-- ── CANVAS PARTICLES ── -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ── ANIMATED BG BLOBS ── -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- ══════════════ NAV ══════════════ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#hero">N<span>C</span></a>
+      <ul class="nav-links">
+        <li><a href="#age-calc">Age</a></li>
+        <li><a href="#math-calc">Math</a></li>
+        <li><a href="#love-calc">Love</a></li>
+      </ul>
+      <button id="theme-toggle" aria-label="Toggle theme">☀</button>
+    </div>
+  </nav>
+
+  <!-- ══════════════ HERO ══════════════ -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-badge reveal">PREMIUM CALCULATOR SUITE</div>
+      <h1 class="hero-title reveal">
+        NexCalc<br />
+        <span class="gradient-text">Precision Meets Beauty</span>
+      </h1>
+      <p class="hero-sub reveal">Three powerful calculators wrapped in a futuristic interface. Calculate your age, crunch math, or find your compatibility — all in one place.</p>
+      <div class="hero-cta reveal">
+        <a class="btn-primary" href="#age-calc">Get Started</a>
+        <a class="btn-ghost" href="#math-calc">Math Calc</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">scroll</div>
+  </section>
+
+  <!-- ══════════════ SECTION DIVIDER ══════════════ -->
+  <div class="section-divider"></div>
+
+  <!-- ══════════════ AGE CALCULATOR ══════════════ -->
+  <section id="age-calc" class="calc-section">
+    <div class="section-label reveal">01 / AGE CALCULATOR</div>
+    <h2 class="section-title reveal">How Old Are You… <span class="gradient-text">Exactly?</span></h2>
+    <div class="calc-card glass reveal" id="age-card">
+      <div class="age-input-group">
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" />
+        <button class="btn-primary" id="calc-age-btn">Calculate Age</button>
+      </div>
+      <div class="age-results hidden" id="age-results">
+        <div class="age-grid">
+          <div class="age-stat" data-label="Years"><span class="stat-num" id="r-years">0</span></div>
+          <div class="age-stat" data-label="Months"><span class="stat-num" id="r-months">0</span></div>
+          <div class="age-stat" data-label="Days"><span class="stat-num" id="r-days">0</span></div>
+        </div>
+        <div class="age-extra">
+          <div class="extra-pill"><span id="r-total-months">0</span> total months</div>
+          <div class="extra-pill"><span id="r-total-weeks">0</span> total weeks</div>
+          <div class="extra-pill"><span id="r-total-days">0</span> total days</div>
+        </div>
+        <div class="birthday-countdown" id="bday-countdown"></div>
+      </div>
+    </div>
+    <!-- Birthday confetti canvas -->
+    <canvas id="confetti-canvas" class="hidden"></canvas>
+  </section>
+
+  <!-- ══════════════ MATH CALCULATOR ══════════════ -->
+  <section id="math-calc" class="calc-section">
+    <div class="section-label reveal">02 / MATH CALCULATOR</div>
+    <h2 class="section-title reveal">Advanced <span class="gradient-text">Scientific</span> Calculator</h2>
+    <div class="calc-card glass reveal" id="math-card">
+      <!-- Display -->
+      <div class="math-display">
+        <div class="math-history-label" id="math-expression"></div>
+        <div class="math-value" id="math-display">0</div>
+      </div>
+      <!-- History -->
+      <div class="math-history-panel" id="math-history">
+        <div class="history-title">History <button id="clear-history">clear</button></div>
+        <ul id="history-list"></ul>
+      </div>
+      <!-- Keypad -->
+      <div class="math-keypad">
+        <!-- Row 0: Scientific -->
+        <button class="key sci" data-action="sin">sin</button>
+        <button class="key sci" data-action="cos">cos</button>
+        <button class="key sci" data-action="tan">tan</button>
+        <button class="key sci" data-action="log">log</button>
+        <button class="key sci" data-action="ln">ln</button>
+        <button class="key sci" data-action="sqrt">√</button>
+        <button class="key sci" data-action="pi">π</button>
+        <button class="key sci" data-action="e">e</button>
+        <!-- Row 1 -->
+        <button class="key fn" data-action="(">(</button>
+        <button class="key fn" data-action=")">)</button>
+        <button class="key fn" data-action="pow">xⁿ</button>
+        <button class="key fn" data-action="%">%</button>
+        <button class="key op del" data-action="del">⌫</button>
+        <!-- Row 2 -->
+        <button class="key num" data-val="7">7</button>
+        <button class="key num" data-val="8">8</button>
+        <button class="key num" data-val="9">9</button>
+        <button class="key op" data-val="÷">÷</button>
+        <button class="key op clr" data-action="clear">C</button>
+        <!-- Row 3 -->
+        <button class="key num" data-val="4">4</button>
+        <button class="key num" data-val="5">5</button>
+        <button class="key num" data-val="6">6</button>
+        <button class="key op" data-val="×">×</button>
+        <button class="key op" data-val="−">−</button>
+        <!-- Row 4 -->
+        <button class="key num" data-val="1">1</button>
+        <button class="key num" data-val="2">2</button>
+        <button class="key num" data-val="3">3</button>
+        <button class="key op" data-val="+">+</button>
+        <button class="key eq" data-action="equals">=</button>
+        <!-- Row 5 -->
+        <button class="key num wide" data-val="0">0</button>
+        <button class="key num" data-val=".">.</button>
+        <button class="key fn" data-action="negate">±</button>
+      </div>
+      <!-- Sound toggle -->
+      <label class="sound-toggle">
+        <input type="checkbox" id="sound-toggle" /> <span>🔊 Sound FX</span>
+      </label>
+    </div>
+  </section>
+
+  <!-- ══════════════ LOVE CALCULATOR ══════════════ -->
+  <section id="love-calc" class="calc-section">
+    <div class="section-label reveal">03 / LOVE CALCULATOR</div>
+    <h2 class="section-title reveal">What's Your <span class="gradient-text">Compatibility?</span></h2>
+    <div class="calc-card glass reveal" id="love-card">
+      <div class="love-inputs">
+        <div class="love-field">
+          <label>Your Name</label>
+          <input type="text" id="name1" placeholder="e.g. Alex" maxlength="40" />
+        </div>
+        <div class="love-heart-icon">♥</div>
+        <div class="love-field">
+          <label>Partner's Name</label>
+          <input type="text" id="name2" placeholder="e.g. Jordan" maxlength="40" />
+        </div>
+      </div>
+      <button class="btn-primary love-btn" id="calc-love-btn">Calculate Love ♥</button>
+
+      <div class="love-result hidden" id="love-result">
+        <!-- Heart meter -->
+        <div class="heart-meter-wrap">
+          <svg class="heart-svg" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="heart-clip">
+                <path d="M50 85 C50 85 5 55 5 28 C5 13 17 4 30 4 C38 4 45 8 50 14 C55 8 62 4 70 4 C83 4 95 13 95 28 C95 55 50 85 50 85 Z"/>
+              </clipPath>
+              <linearGradient id="heart-grad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#ff2d6f"/>
+                <stop offset="100%" stop-color="#ff6b9d"/>
+              </linearGradient>
+            </defs>
+            <!-- Empty heart outline -->
+            <path class="heart-outline" d="M50 85 C50 85 5 55 5 28 C5 13 17 4 30 4 C38 4 45 8 50 14 C55 8 62 4 70 4 C83 4 95 13 95 28 C95 55 50 85 50 85 Z"/>
+            <!-- Fill rect clipped to heart shape -->
+            <rect id="heart-fill-rect" x="0" y="90" width="100" height="90" clip-path="url(#heart-clip)" fill="url(#heart-grad)"/>
+          </svg>
+          <div class="heart-percent" id="love-percent">0%</div>
+        </div>
+        <div class="love-message" id="love-message"></div>
+        <button class="btn-ghost replay-btn" id="replay-love">↺ Replay</button>
+      </div>
+      <!-- Floating hearts container -->
+      <div id="love-hearts-container"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">NexCalc</div>
+      <div class="footer-links">
+        <a href="#" aria-label="GitHub">GH</a>
+        <a href="#" aria-label="Twitter">TW</a>
+        <a href="#" aria-label="Instagram">IG</a>
+      </div>
+      <p class="footer-copy">© 2025 NexCalc. Built with ♥ and pure code.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
